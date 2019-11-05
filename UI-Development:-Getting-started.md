@@ -9,3 +9,24 @@ Instructions on how to run the NodeJS server (aka UI server) without Kubernetes 
 * NodeJS
 * Maven
 * kubectl
+
+# Step One: Build API server
+* `git clone git@github.com:kappnav/apis.git`
+* `cd apis`
+* `mvn install`
+
+# Step Two: Start API server
+* `echo -Dkappnav.disable.trust.all.certs=true > ./target/liberty/wlp/usr/servers/defaultServer/jvm.options`
+* `echo KAPPNAV_CONFIG_NAMESPACE=<namespace> > ./target/liberty/wlp/usr/servers/defaultServer/server.env`
+     * Replace `<namespace>` with the namespace where you installed kAppNav on your k8 environment
+* `./target/liberty/wlp/bin/server start defaultServer --clean`
+
+# Step Three: Build UI Server
+* `git clone git@github.com:kappnav/ui.git`
+* `cd ui`
+* `npm install`
+* `npm run-script build`
+
+# Step Four: Start UI Server
+* `KUBE_ENV=minikube KAPPNAV_CONFIG_NAMESPACE=<namespace> npm start`
+     * Replace `<namespace>` with the namespace where you installed kAppNav on your k8 environment
