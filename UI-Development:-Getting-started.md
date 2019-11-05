@@ -30,3 +30,8 @@ Instructions on how to run the NodeJS server (aka UI server) without Kubernetes 
 # Step Four: Start UI Server
 * `KUBE_ENV=minikube KAPPNAV_CONFIG_NAMESPACE=<namespace> npm start`
      * Replace `<namespace>` with the namespace where you installed kAppNav on your k8 environment
+
+# Step Five: Proxy k8 calls from local machine to k8 environment
+> **Note**: We are using `oc` CLI from OpenShift 
+> https://docs.openshift.com/container-platform/3.11/cli_reference/get_started_cli.html
+* `oc login -u username -p password https://<ipaddress>:<port>/`
