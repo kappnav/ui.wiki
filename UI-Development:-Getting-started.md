@@ -8,7 +8,8 @@ Instructions on how to run the NodeJS server (aka UI server) without Kubernetes 
 # Prerequisites
 * NodeJS
 * Maven
-* kubectl
+* `kubectl`CLI from Kubernetes
+     * https://kubernetes.io/docs/tasks/tools/install-kubectl/
 * `oc` CLI from OpenShift 
      * https://docs.openshift.com/container-platform/3.11/cli_reference/get_started_cli.html
 
