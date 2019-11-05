@@ -1,5 +1,5 @@
 # Purpose
-Instructions on how to run the NodeJS server (aka UI server) without Kubernetes (k8).
+Instructions on how to run the NodeJS server (aka UI server) without deploying the UI container in Kubernetes (k8).
 
 # Why would you want to do this?
 * When testing code change, you can avoid redeploying the UI docker container in k8.
